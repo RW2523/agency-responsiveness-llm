@@ -34,6 +34,7 @@ Writes anchors.json and option2_scored.csv, then prints a summary to paste back.
 """
 
 import os, sys, csv, json, re, time, urllib.request, urllib.error
+from paths import path
 
 API = "https://openrouter.ai/api/v1"
 RUN_DATE = time.strftime("%Y-%m-%d")
@@ -211,14 +212,14 @@ def main():
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         sys.exit("Set OPENROUTER_API_KEY first.")
-    for f in ("corpus.json", "hand_codes.json", "synthetic.json"):
+    for f in (path("corpus.json"), path("hand_codes.json"), path("synthetic.json")):
         if not os.path.exists(f):
             sys.exit(f"Missing {f} - run the Option 1 script in this folder first.")
 
-    corpus = json.load(open("corpus.json"))
+    corpus = json.load(open(path("corpus.json")))
     units = {u["unit_id"]: u for u in corpus["units"]}
-    hand = {c["unit_id"]: c["code"] for c in json.load(open("hand_codes.json"))["codes"]}
-    syn = json.load(open("synthetic.json"))
+    hand = {c["unit_id"]: c["code"] for c in json.load(open(path("hand_codes.json")))["codes"]}
+    syn = json.load(open(path("synthetic.json")))
 
     gen_model, cls_model = resolve(key)
     print(f"generator : {gen_model}\nclassifier: {cls_model}\n")
@@ -237,7 +238,7 @@ def main():
          "comment": l0_src["comment"], "response": l0_text},
     ]
     json.dump({"run_date": RUN_DATE, "generator_model": gen_model, "anchors": anchors},
-              open("anchors.json", "w"), indent=1)
+              open(path("anchors.json"), "w"), indent=1)
     anchor_block = "".join(
         ANCHOR_FMT.format(level=a["level"], comment=a["comment"],
                           response=a["response"], why=WHY[a["level"]])
@@ -282,7 +283,7 @@ def main():
                   f"verified={rows[-1]['verify_normalized']}")
         print()
 
-    with open("option2_scored.csv", "w", newline="") as f:
+    with open(path("option2_scored.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
 

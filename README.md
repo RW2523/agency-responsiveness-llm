@@ -88,14 +88,14 @@ Two chunking methods × two retrieval methods give **four configurations**. A fi
 
 | # | Question | Inputs | Model(s) | Script | Result |
 |---|---|---|---|---|---|
-| E1 | Does the classifier match hand codes without retrieval? | 11 DHS pairs | Haiku 4.5 | `run_openrouter.py` | 81.8% agreement, kappa 0.000 |
-| E2 | Can it tell the levels apart at all? | 9 synthetic items at known levels | Haiku 4.5 | `run_openrouter.py` | Kappa 0.333; every error scored too high |
-| E3 | Do decision rules or worked examples fix it? | 17 items × 3 prompts | Haiku 4.5 | `run_option2.py` | Kappa 0.083 (rules), 0.410 (basic), 0.786 (worked examples) |
-| E4 | Does retrieval configuration change the score? | 2 rules × 6 categories × 4 configurations = 48 | Haiku 4.5 | `pipeline.py` | Score differs in 6 of 12 cells |
-| E5 | Is that difference run-to-run noise? | The same 48, two weeks later | Haiku 4.5 | `followup.py` | 48 of 48 identical |
-| E6 | What are the zeros? | 12 cells with full-document context | Haiku 4.5 | `followup.py` | 4 of 20 zeros confirmed as retrieval misses |
-| E7 | Do longer quotes push scores up? | The same 48, quotes limited to one sentence | Haiku 4.5 | `followup.py` | 5 of 48 changed, all upward: not supported |
-| E8 | Does the choice of model matter? | 40 validation items + 12 cells × 5 inputs | 4 models | `compare_models.py` | Kappa 0.44–0.96; 4–10 of 12 cells correct |
+| E1 | Does the classifier match hand codes without retrieval? | 11 DHS pairs | Haiku 4.5 | `src/run_openrouter.py` | 81.8% agreement, kappa 0.000 |
+| E2 | Can it tell the levels apart at all? | 9 synthetic items at known levels | Haiku 4.5 | `src/run_openrouter.py` | Kappa 0.333; every error scored too high |
+| E3 | Do decision rules or worked examples fix it? | 17 items × 3 prompts | Haiku 4.5 | `src/run_option2.py` | Kappa 0.083 (rules), 0.410 (basic), 0.786 (worked examples) |
+| E4 | Does retrieval configuration change the score? | 2 rules × 6 categories × 4 configurations = 48 | Haiku 4.5 | `src/pipeline.py` | Score differs in 6 of 12 cells |
+| E5 | Is that difference run-to-run noise? | The same 48, two weeks later | Haiku 4.5 | `src/followup.py` | 48 of 48 identical |
+| E6 | What are the zeros? | 12 cells with full-document context | Haiku 4.5 | `src/followup.py` | 4 of 20 zeros confirmed as retrieval misses |
+| E7 | Do longer quotes push scores up? | The same 48, quotes limited to one sentence | Haiku 4.5 | `src/followup.py` | 5 of 48 changed, all upward: not supported |
+| E8 | Does the choice of model matter? | 40 validation items + 12 cells × 5 inputs | 4 models | `src/compare_models.py` | Kappa 0.44–0.96; 4–10 of 12 cells correct |
 
 In the class presentation, the two parts of E8 are called **Experiment A** (the 40-item validation set: scoring only) and **Experiment B** (the 12 cells under five inputs: the full pipeline).
 
@@ -115,56 +115,62 @@ The model comparison ran on 7 December 2026. Experiments E5–E8 together cost u
 
 ## Repository structure
 
-The scripts read and write their files in the repository's root folder, so run them from there.
-
 ```
 agency-responsiveness-llm/
 ├── README.md
-├── requirements.txt            matplotlib (figures only)
-├── .gitignore
+├── requirements.txt                  matplotlib (figures only)
 │
-├── ── Code (in the order it was run) ──
-├── run_openrouter.py           E1–E2  pilot + synthetic items
-├── run_option2.py              E3     prompt comparison; defines the pair prompt
-├── pipeline.py                 E4     acquire, chunk, index, retrieve, classify, verify
-├── followup.py                 E5–E7  test-retest, full-document context, one-sentence quotes
-├── collect_rules.py            validation corpus: search the Federal Register
-├── fetch_xml.py                validation corpus: download full-text XML
-├── parse_rules.py              validation corpus: numbered paragraphs
-├── make_validation_pairs.py    30 real comment–reply pairs
-├── make_swapped_pairs.py       10 constructed non-answers
-├── compare_models.py           E8     four-model comparison
-├── retry_unparsed.py           E8     re-asks two Qwen answers that ran out of tokens
-├── analyze_results.py          tables, bootstrap intervals and figures → results/
+├── src/                              all code
+│   ├── paths.py                      where every data file lives (one place to change)
+│   ├── run_openrouter.py             E1–E2  pilot + synthetic items
+│   ├── run_option2.py                E3     prompt comparison; defines the pair prompt
+│   ├── pipeline.py                   E4     acquire, chunk, index, retrieve, classify, verify
+│   ├── followup.py                   E5–E7  test-retest, full-document context, one-sentence quotes
+│   ├── collect_rules.py              validation corpus: search the Federal Register
+│   ├── fetch_xml.py                  validation corpus: download full-text XML
+│   ├── parse_rules.py                validation corpus: numbered paragraphs
+│   ├── make_validation_pairs.py      30 real comment–reply pairs
+│   ├── make_swapped_pairs.py         10 constructed non-answers
+│   ├── compare_models.py             E8     four-model comparison
+│   ├── retry_unparsed.py             E8     re-asks two Qwen answers that ran out of tokens
+│   └── analyze_results.py            tables, bootstrap intervals and figures → results/
 │
-├── ── Human codes ──
-├── hand_codes.json
-├── hand_codes_validation.json
-├── hand_codes_cells.json
-├── Coding sheet - responsiveness.xlsx
+├── data/
+│   ├── rules/                        rule texts and parsed corpora
+│   │   ├── corpus.json                   pilot rule (DHS) and its 11 pairs
+│   │   ├── corpus_multi.json             the two pipeline rules, parsed
+│   │   ├── followup_texts.json           full text of the two pipeline rules
+│   │   ├── candidate_rules.json          33 validation-corpus rules
+│   │   ├── rules_xml.json                full-text XML of 35 rules
+│   │   └── rules_paras.json              the same rules as numbered paragraphs
+│   ├── test_items/
+│   │   ├── synthetic.json                15 generated responses (9 at known levels)
+│   │   ├── anchors.json                  worked examples for the pair prompt
+│   │   ├── validation_pairs.json         30 real comment–reply pairs (V01–V30)
+│   │   └── swapped_pairs.json            10 constructed non-answers (Z01–Z10)
+│   └── human_codes/
+│       ├── hand_codes.json               11 pilot pairs
+│       ├── hand_codes_validation.json    40 validation items
+│       ├── hand_codes_cells.json         12 rule × category cells
+│       └── Coding sheet - responsiveness.xlsx
 │
-├── ── Inputs and intermediate data ──
-├── corpus.json, corpus_multi.json, followup_texts.json
-├── synthetic.json, anchors.json
-├── candidate_rules.json, rules_xml.json, rules_paras.json
-├── validation_pairs.json, swapped_pairs.json
+├── model_outputs/                    model scores and raw responses, by experiment
+│   ├── e1_e3_pilot_and_prompts/          scored.csv, option2_scored.csv
+│   ├── e4_pipeline/                      pipeline_results.csv, pipeline_summary.txt
+│   │   └── first_run/                    the first pipeline run, kept for comparison
+│   ├── e5_e7_followup/                   followup_*.csv, followup_summary.txt, followup_raw.jsonl
+│   └── e8_model_comparison/              compare_*.csv, compare_summary.txt, compare_raw.jsonl, expB_dataset.json
 │
-├── ── Model outputs ──
-├── scored.csv, option2_scored.csv
-├── pipeline_results.csv, pipeline_summary.txt
-├── run1_pipeline_results.csv, run1_pipeline_summary.txt, run1_corpus_multi.json
-├── followup_wholedoc.csv, followup_sentence.csv, followup_summary.txt, followup_raw.jsonl
-├── compare_validation.csv, compare_cells.csv, compare_summary.txt, compare_raw.jsonl
-├── expB_dataset.json
-│
-├── results/                    final tables, figures and results_summary.md
-├── paper/                      final research paper (PDF and Word)
-└── reports/                    earlier course assignments and the project dossier
+├── results/                          final tables, figures and results_summary.md
+├── paper/                            final research paper (PDF and Word)
+└── reports/                          earlier course assignments and the project dossier
 ```
+
+Scripts never use bare file names: they ask `src/paths.py` where each file lives, so they work from any folder. To move a file, change its entry in `paths.py`.
 
 ## Data files in detail
 
-### Rule texts and corpora
+### Rule texts and corpora (`data/rules/`)
 
 | File | Contents |
 |---|---|
@@ -175,7 +181,7 @@ agency-responsiveness-llm/
 | `rules_xml.json` | Full-text XML of the 33 candidates plus the 2 pipeline rules (35 in all) |
 | `rules_paras.json` | The same 35 rules as numbered paragraphs (`k`: H heading or P paragraph, `t`: text, `n`: number). These are the paragraph numbers used in the hand codes. |
 
-### Test items
+### Test items (`data/test_items/`)
 
 | File | Contents |
 |---|---|
@@ -184,7 +190,7 @@ agency-responsiveness-llm/
 | `validation_pairs.json` | 30 real comment–reply pairs (V01–V30) from 19 rules, with paragraph numbers, URL and a sampling note |
 | `swapped_pairs.json` | 10 constructed non-answers (Z01–Z10): a real comment paired with a real reply written to a different comment in the same rule; correct score 0 by design |
 
-### Human codes
+### Human codes (`data/human_codes/`)
 
 | File | Contents |
 |---|---|
@@ -192,14 +198,14 @@ agency-responsiveness-llm/
 | `hand_codes_validation.json` | Codes for the 40 validation items (`unit_id`, `code`, `item_type`) |
 | `hand_codes_cells.json` | Codes for the 12 cells: whether the objection was raised, the highest and lowest code among raising comments, and the paragraph numbers of each comment |
 
-### Model outputs
+### Model outputs (`model_outputs/`, one folder per experiment)
 
 | File | Rows | Contents |
 |---|---|---|
 | `scored.csv` | 26 | E1–E2: 15 synthetic + 11 real items with intended level, model score and quote |
 | `option2_scored.csv` | 51 | E3: 17 items × 3 prompt conditions |
 | `pipeline_results.csv` | 48 | E4: rule, category, configuration, retrieved chunk, retrieval score, passage length, score, basis, verification, quote |
-| `run1_pipeline_results.csv` | 72 | First pipeline run (three rules), kept for comparison |
+| `first_run/run1_pipeline_results.csv` | 72 | First pipeline run (three rules), kept for comparison with its corpus and summary |
 | `followup_wholedoc.csv` | 12 | E6: scores with full-document context |
 | `followup_sentence.csv` | 96 | E5 and E7: the 48 passages under the original and the one-sentence prompt, with retry and quote-length details |
 | `compare_validation.csv` | 160 | E8: 4 models × 40 validation items, with human code, score and quote verification |
@@ -207,7 +213,7 @@ agency-responsiveness-llm/
 | `compare_raw.jsonl`, `followup_raw.jsonl` | 402, 122 | Every raw model response with model identifier, temperature and timestamp |
 | `expB_dataset.json` | 60 | The 12 cells × 5 inputs of E8 with the search query, the retrieved passage and every model's score and quote, for browsing |
 
-### Results
+### Results (`results/`)
 
 | File | Contents |
 |---|---|
@@ -222,7 +228,7 @@ agency-responsiveness-llm/
 
 ### Requirements
 
-Python 3.10 or later. All code uses the standard library only, except `analyze_results.py`, which needs matplotlib for the figures.
+Python 3.10 or later. All code uses the standard library only, except `src/analyze_results.py`, which needs matplotlib for the figures. Run the commands from the repository folder (the scripts also work from anywhere else).
 
 ```bash
 git clone https://github.com/RW2523/agency-responsiveness-llm.git
@@ -233,7 +239,7 @@ pip install -r requirements.txt
 ### Rebuild every table and figure (no API calls, no key)
 
 ```bash
-python3 analyze_results.py
+python3 src/analyze_results.py
 ```
 
 This reads the saved model outputs and rewrites everything in `results/`. Because every model response is cached, the paper's numbers can be checked without calling any model.
@@ -241,11 +247,11 @@ This reads the saved model outputs and rewrites everything in `results/`. Becaus
 ### Rebuild the validation corpus (free, no key)
 
 ```bash
-python3 collect_rules.py         # → candidate_rules.json
-python3 fetch_xml.py             # → rules_xml.json
-python3 parse_rules.py           # → rules_paras.json
-python3 make_validation_pairs.py # → validation_pairs.json
-python3 make_swapped_pairs.py    # → swapped_pairs.json
+python3 src/collect_rules.py         # → candidate_rules.json
+python3 src/fetch_xml.py             # → rules_xml.json
+python3 src/parse_rules.py           # → rules_paras.json
+python3 src/make_validation_pairs.py # → validation_pairs.json
+python3 src/make_swapped_pairs.py    # → swapped_pairs.json
 ```
 
 ### Rerun the model calls (needs an OpenRouter key)
@@ -253,16 +259,16 @@ python3 make_swapped_pairs.py    # → swapped_pairs.json
 ```bash
 export OPENROUTER_API_KEY='your-key-here'
 
-python3 run_openrouter.py    # E1–E2
-python3 run_option2.py       # E3
-python3 pipeline.py          # E4
-python3 followup.py          # E5–E7
-python3 compare_models.py    # E8
-python3 retry_unparsed.py    # E8: re-asks the two Qwen answers that ran out of tokens
-python3 analyze_results.py   # tables and figures
+python3 src/run_openrouter.py    # E1–E2
+python3 src/run_option2.py       # E3
+python3 src/pipeline.py          # E4
+python3 src/followup.py          # E5–E7
+python3 src/compare_models.py    # E8
+python3 src/retry_unparsed.py    # E8: re-asks the two Qwen answers that ran out of tokens
+python3 src/analyze_results.py   # tables and figures
 ```
 
-Every script reads the key from the environment; `followup.py` and `compare_models.py` also ask for it when it is not set. **The key is never written to any file.** `followup.py` and `compare_models.py` reuse cached responses, so an interrupted run resumes where it stopped.
+Every script reads the key from the environment; `src/followup.py` and `src/compare_models.py` also ask for it when it is not set. **The key is never written to any file.** Those two scripts reuse cached responses, so an interrupted run resumes where it stopped.
 
 Hosted models change over time, so a fresh run may not reproduce every score exactly. The cached responses are the record of the reported results.
 

@@ -1,7 +1,8 @@
 # Constructed level-0 items: a real comment paired with a real agency reply written to a
 # DIFFERENT comment in the same rule. Labels are by construction, confirmed by the coder.
 import json
-P=json.load(open('rules_paras.json')); R={r['doc']:r for r in json.load(open('candidate_rules.json'))}
+from paths import path
+P=json.load(open(path("rules_paras.json"))); R={r['doc']:r for r in json.load(open(path("candidate_rules.json")))}
 t={d:{b['n']:b['t'] for b in bl} for d,bl in P.items()}
 S=[('2023-22466',[38],[33]),('2023-22466',[35],[48]),('2024-08913',[52],[48]),('2024-08913',[40],[55]),
    ('2022-12296',[20],[28]),('2022-05940',[27],[37]),('2023-16278',[22],[17]),('2025-00324',[72],[82]),
@@ -22,5 +23,5 @@ for i,(d,cp,rp) in enumerate(S,1):
                 'comment':trim(' '.join(t[d][n] for n in cp),CUT.get(f'Z{i:02d}',(None,None))[0]),
                 'response':trim(' '.join(t[d][n] for n in rp),None,CUT.get(f'Z{i:02d}',(None,None))[1]),
                 'construction':'reply written to a different comment in the same rule','label_by_design':0})
-json.dump(out,open('swapped_pairs.json','w'),indent=1)
+json.dump(out,open(path("swapped_pairs.json"),'w'),indent=1)
 for o in out: print(o['unit_id'],len(o['comment'].split()),len(o['response'].split()))

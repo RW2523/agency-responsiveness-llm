@@ -6,7 +6,7 @@ Self-contained runner for OpenRouter. Standard library only.
 Needs corpus.json and hand_codes.json in the same folder.
 
     export OPENROUTER_API_KEY='sk-or-v1-...'
-    python3 run_openrouter.py
+    python3 src/run_openrouter.py
 
 Writes synthetic.json and scored.csv, and prints a summary to paste back.
 
@@ -27,6 +27,7 @@ DESIGN NOTES
 """
 
 import os, sys, csv, json, re, time, urllib.request, urllib.error
+from paths import path
 
 API = "https://openrouter.ai/api/v1"
 RUN_DATE = time.strftime("%Y-%m-%d")
@@ -153,13 +154,13 @@ def main():
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         sys.exit("Set OPENROUTER_API_KEY first.")
-    for f in ("corpus.json", "hand_codes.json"):
+    for f in (path("corpus.json"), path("hand_codes.json")):
         if not os.path.exists(f):
             sys.exit(f"Missing {f} - put it in this folder.")
 
-    corpus = json.load(open("corpus.json"))
+    corpus = json.load(open(path("corpus.json")))
     units = {u["unit_id"]: u for u in corpus["units"]}
-    hand = {c["unit_id"]: c["code"] for c in json.load(open("hand_codes.json"))["codes"]}
+    hand = {c["unit_id"]: c["code"] for c in json.load(open(path("hand_codes.json")))["codes"]}
 
     print("Resolving models...")
     gen_model, cls_model = resolve_models(key)
@@ -195,7 +196,7 @@ def main():
 
     json.dump({"generator_model": gen_model, "temperature": GEN_TEMPERATURE,
                "run_date": RUN_DATE, "examples": examples},
-              open("synthetic.json", "w"), indent=1)
+              open(path("synthetic.json"), "w"), indent=1)
 
     jobs = [{"example_id": e["example_id"], "kind": f"synthetic_s{e['stage']}",
              "source_unit": e["source_unit"], "heading": e["heading"],
@@ -229,7 +230,7 @@ def main():
         print(f"  {j['example_id']:14s} | intended {tag} | model {score} | "
               f"verified {rows[-1]['verify_normalized']}")
 
-    with open("scored.csv", "w", newline="") as f:
+    with open(path("scored.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)

@@ -16,12 +16,13 @@ Writes results/ :
     fig2_cell_outcomes.png      12-cell outcomes by model and setup
     fig3_cell_grid.png          every cell, every model, against the human code
 
-    python3 analyze_results.py      (needs matplotlib for the figures)
+    python3 src/analyze_results.py      (needs matplotlib for the figures)
 """
 import csv, json, os, random
 from collections import Counter, defaultdict
+from paths import path, RESULTS
 
-OUT = "results"
+OUT = str(RESULTS)
 SETUPS = ["whole_doc", "fixed+bm25", "fixed+tfidf", "heading+bm25", "heading+tfidf"]
 SETUP_LABEL = {"whole_doc": "Whole document", "fixed+bm25": "Fixed 512 + BM25",
                "fixed+tfidf": "Fixed 512 + TF-IDF", "heading+bm25": "Headings + BM25",
@@ -71,7 +72,7 @@ def boot(a, b, weighted=False):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    V, C = rows("compare_validation.csv"), rows("compare_cells.csv")
+    V, C = rows(path("compare_validation.csv")), rows(path("compare_cells.csv"))
     models = list(dict.fromkeys(r["model"] for r in V))
     mid = {r["model"]: r["model_id"] for r in V}
     L = []
@@ -206,14 +207,14 @@ def main():
     # ---------------- reproducibility and earlier experiments
     p("## 3. Reproducibility and the follow-up experiments\n")
     try:
-        nov = {(r["doc"], r["category"], r["config"]): toi(r["model_score"]) for r in rows("pipeline_results.csv")}
+        nov = {(r["doc"], r["category"], r["config"]): toi(r["model_score"]) for r in rows(path("pipeline_results.csv"))}
         hk = [r for r in C if r["model"].startswith("Haiku") and r["setup"] != "whole_doc"]
         same = sum(1 for r in hk if nov.get((r["doc"], r["category"], r["setup"])) == toi(r["score"]))
         p(f"- Haiku chunk scores today vs Assignment Eight (Nov 23): identical in {same}/{len(hk)} cells.")
     except FileNotFoundError:
         pass
     try:
-        fs = rows("followup_sentence.csv")
+        fs = rows(path("followup_sentence.csv"))
         b0 = [r for r in fs if r["condition"] == "original"]
         b1 = {(r["doc"], r["category"], r["config"]): r for r in fs if r["condition"] == "single_sentence"}
         p(f"- Test-retest (Dec 7, original prompt): {sum(1 for r in b0 if r['score'] == r['nov23_score'])}/{len(b0)} identical.")

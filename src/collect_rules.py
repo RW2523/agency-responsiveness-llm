@@ -8,12 +8,13 @@ actually discuss commenters, and saves their full text. No parser filter:
 rules that answer comments in prose are kept on purpose, because the
 Assignment Eight parser only accepted labelled Comment/Response rules.
 
-    python3 collect_rules.py
+    python3 src/collect_rules.py
 
 No API key needed. Standard library only. Writes candidate_rules.json.
 """
 
 import json, re, sys, time, urllib.parse
+from paths import path
 
 try:
     import pipeline as P
@@ -95,7 +96,7 @@ def main():
                   f"{mentions:3d} commenter mentions  {str(h.get('title'))[:60]}")
             time.sleep(0.3)
 
-    json.dump(kept, open("candidate_rules.json", "w"), indent=0)
+    json.dump(kept, open(path("candidate_rules.json"), "w"), indent=0)
     print(f"\nsaved {len(kept)} rules from {len({k['agency'] for k in kept})} agencies "
           f"to candidate_rules.json")
 

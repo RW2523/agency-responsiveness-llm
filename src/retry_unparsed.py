@@ -5,7 +5,7 @@ Re-ask only the calls in compare_raw.jsonl that ended without a readable SCORE
 larger output allowance. Then rebuilds the comparison tables and summary from
 the cache, so nothing else is paid for again.
 
-    python3 retry_unparsed.py
+    python3 src/retry_unparsed.py
 """
 import builtins, json, sys
 import compare_models as C

@@ -1,5 +1,6 @@
 import json,random,re
-P=json.load(open('rules_paras.json')); R={r['doc']:r for r in json.load(open('candidate_rules.json'))}
+from paths import path
+P=json.load(open(path("rules_paras.json"))); R={r['doc']:r for r in json.load(open(path("candidate_rules.json")))}
 txt={d:{b['n']:b['t'] for b in bl} for d,bl in P.items()}
 def cut(t,a=None,b=None):
     i=t.index(a) if a else 0
@@ -48,7 +49,7 @@ for d,cp,cs,rp,rs,note in S:
       'comment_paras':cp,'response_paras':rp,'comment':build(d,cp,cs),'response':build(d,rp,rs),'sampling_note':note})
 random.seed(790); random.shuffle(out)
 for i,o in enumerate(out,1): o['unit_id']=f"V{i:02d}"
-json.dump(out,open('validation_pairs.json','w'),indent=1)
+json.dump(out,open(path("validation_pairs.json"),'w'),indent=1)
 from collections import Counter
 print(len(out), len({o['agency'] for o in out}),'agencies', len({o['doc'] for o in out}),'rules')
 print(Counter(o['sampling_note'] for o in out))

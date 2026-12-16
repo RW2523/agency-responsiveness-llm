@@ -5,10 +5,11 @@ Only the SUPPLEMENTARY INFORMATION part onward is kept. <HD> elements become
 headings (k="H"); <P> and <FP> become paragraphs (k="P"); footnotes (<FTNT>)
 and superscripts (<SU>) are dropped. Paragraphs are numbered from 1 per rule.
 
-Usage:  python3 parse_rules.py
+Usage:  python3 src/parse_rules.py
 """
 import json, re
 import xml.etree.ElementTree as ET
+from paths import path
 
 SKIP = {"FTNT", "SU"}
 
@@ -47,9 +48,9 @@ def paragraphs(xml):
 
 
 def main():
-    xml = json.load(open("rules_xml.json"))
+    xml = json.load(open(path("rules_xml.json")))
     paras = {doc: paragraphs(x) for doc, x in xml.items()}
-    json.dump(paras, open("rules_paras.json", "w"), ensure_ascii=False)
+    json.dump(paras, open(path("rules_paras.json"), "w"), ensure_ascii=False)
     print(f"saved {sum(len(p) for p in paras.values())} paragraphs from {len(paras)} rules")
 
 

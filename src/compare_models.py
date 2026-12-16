@@ -23,9 +23,9 @@ Two tasks, both scored against the human codes in this folder:
      Prompt: the Assignment Eight pipeline prompt, unchanged.
 
 Run from the DACSS790T_A7 folder:
-    python3 compare_models.py
+    python3 src/compare_models.py
 It shows the four models it picked and an estimated cost, then waits for Enter.
-To choose models yourself:  python3 compare_models.py --models id1,id2,id3,id4
+To choose models yourself:  python3 src/compare_models.py --models id1,id2,id3,id4
 Standard library only. Every response is cached in compare_raw.jsonl, so an
 interrupted run resumes without paying twice.
 
@@ -37,6 +37,7 @@ import os, re, sys, csv, json, time, getpass, threading
 import urllib.request, urllib.error
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from paths import path
 
 try:
     import pipeline as P
@@ -47,7 +48,7 @@ except Exception as e:
 API = P.OR_API
 TEMPERATURE = 0.0
 MAX_TOKENS = 1200          # room for models that reason before answering
-CACHE = "compare_raw.jsonl"
+CACHE = path("compare_raw.jsonl")
 RUN_DATE = time.strftime("%Y-%m-%d")
 CONFIGS = [f"{c}+{r}" for c in ("fixed", "heading") for r in ("bm25", "tfidf")]
 CATS = list(P.CATEGORIES)
@@ -195,31 +196,31 @@ def price(M, mid):
 # --------------------------------------------------------------- inputs
 
 def build_inputs():
-    need = ["validation_pairs.json", "swapped_pairs.json", "hand_codes_validation.json",
-            "hand_codes_cells.json", "anchors.json", "corpus.json", "followup_texts.json"]
+    need = [path("validation_pairs.json"), path("swapped_pairs.json"), path("hand_codes_validation.json"),
+            path("hand_codes_cells.json"), path("anchors.json"), path("corpus.json"), path("followup_texts.json")]
     for f in need:
         if not os.path.exists(f):
             sys.exit(f"Missing {f}. Run this from the DACSS790T_A7 folder.")
-    hv = {c["unit_id"]: c["code"] for c in json.load(open("hand_codes_validation.json"))["codes"]}
+    hv = {c["unit_id"]: c["code"] for c in json.load(open(path("hand_codes_validation.json")))["codes"]}
     items = []
-    for f, kind in (("validation_pairs.json", "real"), ("swapped_pairs.json", "constructed")):
+    for f, kind in ((path("validation_pairs.json"), "real"), (path("swapped_pairs.json"), "constructed")):
         for o in json.load(open(f)):
             items.append({"id": o["unit_id"], "kind": kind, "doc": o["doc"], "human": hv[o["unit_id"]],
                           "comment": o["comment"], "response": o["response"]})
-    anchors = json.load(open("anchors.json"))["anchors"]
+    anchors = json.load(open(path("anchors.json")))["anchors"]
     vblock = "".join(O.ANCHOR_FMT.format(level=a["level"], comment=a["comment"],
                                          response=a["response"], why=O.WHY[a["level"]])
                      for a in sorted(anchors, key=lambda a: -a["level"]))
     vprompts = {it["id"]: O.PROMPT_B.format(anchors=vblock, comment=it["comment"],
                                             response=it["response"]) for it in items}
 
-    pilot = json.load(open("corpus.json"))
+    pilot = json.load(open(path("corpus.json")))
     pu = {u["unit_id"]: u for u in pilot["units"]}
     cblock = "".join(P.ANCHOR_FMT.format(level=l, comment=pu[u]["comment"], response=pu[u]["response"],
                                          why=P.ANCHOR_WHY[l]) for l, u in ((2, 5), (1, 10)))
-    texts = json.load(open("followup_texts.json"))
+    texts = json.load(open(path("followup_texts.json")))
     hc = {}
-    for c in json.load(open("hand_codes_cells.json"))["cells"]:
+    for c in json.load(open(path("hand_codes_cells.json")))["cells"]:
         hc[(c["doc"], c["category"])] = c["code_max"] if c["raised"] else 0
     docs = sorted({d for d, _ in hc})
     cells = []
@@ -333,7 +334,7 @@ def main():
                           "setup": c["setup"], "human": c["human"], "score": s, "basis": b,
                           "verify_state": P.verify(s, b, q, c["passage"]), "quote": q[:300],
                           "run_date": RUN_DATE})
-    for fn, rows in (("compare_validation.csv", vrows), ("compare_cells.csv", crows)):
+    for fn, rows in ((path("compare_validation.csv"), vrows), (path("compare_cells.csv"), crows)):
         with open(fn, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader()
@@ -438,7 +439,7 @@ def summarize(picks, vrows, crows, failed, new_calls):
             parts.append(f"{label.split()[0][:6]}:{g.get('whole_doc')}|" + "".join(str(g.get(s)) for s in CONFIGS))
         p(f"  {d} {cat:24s} you={h}  " + "  ".join(parts))
     p("=" * 72)
-    open("compare_summary.txt", "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(path("compare_summary.txt"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\nwrote compare_validation.csv, compare_cells.csv, compare_raw.jsonl, compare_summary.txt")
 
 

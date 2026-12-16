@@ -27,7 +27,7 @@ and anchored prompt as Assignment Eight (pipeline.py). Two experiments:
      original, mostly under fixed 512-word chunks.
 
 Run from the folder that holds pipeline.py and pipeline_results.csv:
-    python3 followup.py
+    python3 src/followup.py
 It asks for the OpenRouter key (input hidden), or reads OPENROUTER_API_KEY.
 Standard library only. Every model response is cached in followup_raw.jsonl,
 so if the run stops, running it again resumes without paying twice.
@@ -43,6 +43,7 @@ Writes:
 import os, re, sys, csv, json, time, getpass
 import urllib.error, urllib.request
 from collections import Counter, defaultdict
+from paths import path
 
 try:
     import pipeline as P
@@ -51,8 +52,8 @@ except Exception as e:
 
 MODEL = "anthropic/claude-haiku-4.5"      # the model behind pipeline_results.csv
 MAX_QUOTE_WORDS = 60
-CACHE = "followup_raw.jsonl"
-TEXTS = "followup_texts.json"
+CACHE = path("followup_raw.jsonl")
+TEXTS = path("followup_texts.json")
 CHUNKINGS = ("fixed", "heading")
 RETRIEVALS = ("bm25", "tfidf")
 CONFIGS = [f"{c}+{r}" for c in CHUNKINGS for r in RETRIEVALS]
@@ -215,7 +216,7 @@ def dist(xs):
 
 
 def anchor_block():
-    pilot = json.load(open("corpus.json"))
+    pilot = json.load(open(path("corpus.json")))
     pu = {u["unit_id"]: u for u in pilot["units"]}
     return "".join(P.ANCHOR_FMT.format(level=lvl, comment=pu[uid]["comment"],
                                        response=pu[uid]["response"], why=P.ANCHOR_WHY[lvl])
@@ -247,15 +248,15 @@ def load_texts(docs):
 # ------------------------------------------------------------------- main
 
 def main():
-    for f in ("pipeline_results.csv", "corpus.json", "corpus_multi.json"):
+    for f in (path("pipeline_results.csv"), path("corpus.json"), path("corpus_multi.json")):
         if not os.path.exists(f):
             sys.exit(f"Missing {f}. Run this from the DACSS790T_A7 folder.")
 
     orig = {}
-    with open("pipeline_results.csv", newline="", encoding="utf-8") as f:
+    with open(path("pipeline_results.csv"), newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             orig[(r["doc"], r["category"], r["config"])] = r
-    corpus = json.load(open("corpus_multi.json"))
+    corpus = json.load(open(path("corpus_multi.json")))
     docs = [r["doc"] for r in corpus]
     label = {r["doc"]: r["label"] for r in corpus}
     ab = anchor_block()
@@ -360,7 +361,7 @@ def main():
                   f"  single="
                   f"{[r['score'] for r in B[-12:] if r['condition'] == 'single_sentence']}")
 
-    for fn, rows in (("followup_wholedoc.csv", A), ("followup_sentence.csv", B)):
+    for fn, rows in ((path("followup_wholedoc.csv"), A), (path("followup_sentence.csv"), B)):
         with open(fn, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader()
@@ -533,7 +534,7 @@ def summarize(A, B, orig, whole, repro, docs, label, new_calls, passages):
       f" more than 1 sentence {mean(multi):.2f} (n={len(multi)})")
     p("=" * 72)
 
-    open("followup_summary.txt", "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(path("followup_summary.txt"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\nwrote followup_wholedoc.csv, followup_sentence.csv, followup_raw.jsonl, "
           "followup_summary.txt")
 

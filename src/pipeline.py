@@ -19,7 +19,7 @@ Four configurations run: 2 chunking strategies x 2 retrieval methods. Dense
 embedding models are the remaining axis and are not included here.
 
     export OPENROUTER_API_KEY='sk-or-v1-...'
-    python3 pipeline.py
+    python3 src/pipeline.py
 
 Needs corpus.json and hand_codes.json (the DHS pilot) in the same folder, used
 as retrieval ground truth and as the human benchmark.
@@ -33,6 +33,7 @@ Standard library only. Writes:
 import os, re, sys, csv, json, math, time, html
 import urllib.request, urllib.error, urllib.parse
 from collections import Counter, defaultdict
+from paths import path
 
 # ---------------------------------------------------------------- settings
 
@@ -436,12 +437,12 @@ def main():
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         sys.exit("Set OPENROUTER_API_KEY first.")
-    for f in ("corpus.json", "hand_codes.json"):
+    for f in (path("corpus.json"), path("hand_codes.json")):
         if not os.path.exists(f):
             sys.exit(f"Missing {f} - put the pilot files in this folder.")
 
-    pilot = json.load(open("corpus.json"))
-    hand = {c["unit_id"]: c["code"] for c in json.load(open("hand_codes.json"))["codes"]}
+    pilot = json.load(open(path("corpus.json")))
+    hand = {c["unit_id"]: c["code"] for c in json.load(open(path("hand_codes.json")))["codes"]}
 
     # anchors: same three used in Assignment Seven Option 2, held out below
     pu = {u["unit_id"]: u for u in pilot["units"]}
@@ -460,7 +461,7 @@ def main():
     if not rules:
         sys.exit("No documents acquired.")
     json.dump([{k: v for k, v in r.items() if k != "text"} for r in rules],
-              open("corpus_multi.json", "w"), indent=1)
+              open(path("corpus_multi.json"), "w"), indent=1)
 
     model = CLS_MODEL_PREFS[0]
     try:
@@ -512,7 +513,7 @@ def main():
                 print(f"    {ret_name:6s} scores "
                       f"{[r['model_score'] for r in rows[-len(CATEGORIES):]]}")
 
-    with open("pipeline_results.csv", "w", newline="") as f:
+    with open(path("pipeline_results.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
 
@@ -611,7 +612,7 @@ def main():
             p(f"  {c:16s} {dict(sorted(Counter(sub).items(), key=lambda kv:(kv[0] is None, kv[0])))}")
     p("=" * 64)
 
-    open("pipeline_summary.txt", "w").write("\n".join(L))
+    open(path("pipeline_summary.txt"), "w").write("\n".join(L))
     print("\nwrote pipeline_results.csv, corpus_multi.json, pipeline_summary.txt")
 
 
