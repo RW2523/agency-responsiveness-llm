@@ -1,0 +1,157 @@
+{
+ "generator_model": "anthropic/claude-sonnet-4.5",
+ "temperature": 1.0,
+ "run_date": "2026-11-07",
+ "examples": [
+  {
+   "example_id": "S1-u1",
+   "stage": 1,
+   "source_unit": 1,
+   "heading": "Definitions",
+   "intended_level": null,
+   "comment": "Several commenters asked DHS to modify its definition of \"component,\" \"domestic personal protective equipment,\" \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment.\" Commenters suggested including the availability exception in the Act for nonavailable articles listed in FAR 25.104(a) to these definitions and, for the \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment\" definitions, limiting the applicability of FAR 25.104(a) to components used in American manufacturing facilities.",
+   "synthetic_response": "DHS declines to modify these definitions as suggested. The Department has carefully crafted these definitions to align with the statutory requirements of the Make PPE in America Act while maintaining consistency with existing Federal procurement regulations. Incorporating the availability exception from FAR 25.104(a) directly into the definitions would create unnecessary complexity and potential confusion regarding when these definitions apply. The availability exception in FAR 25.104(a) operates as a separate provision that applies to procurement decisions when articles are not reasonably available, and it functions independently from these definitional provisions. The Department believes that maintaining distinct definitions and allowing the FAR exceptions to operate through their existing framework provides greater clarity for contracting officers and vendors while fulfilling the Act's requirements.",
+   "words": 120
+  },
+  {
+   "example_id": "S1-u3",
+   "stage": 1,
+   "source_unit": 3,
+   "heading": "Exceptions Language",
+   "intended_level": null,
+   "comment": "Several commenters asserted that section 70953(d)(1)(A) of the MPAA expressly incorporates the nonavailability determinations contained in FAR 25.104(a) and therefore excludes covered PPE component and materials identified on that list from the Act's domestic sourcing requirements. The commenters argued that DHS should revise HSAR 3025.7102-2 to clarify that materials such as NBR are automatically exempt from the Act when used in PPE manufactured in the United States and that no additional nonavailability determination or waiver should be required.",
+   "synthetic_response": "DHS declines to adopt this suggested revision. While section 70953(d)(1)(A) of the MPAA incorporates certain nonavailability determinations from FAR 25.104(a), this incorporation is limited to the specific circumstances and conditions set forth in that FAR provision. The statute does not create a blanket exemption for all materials listed in FAR 25.104(a) when used in covered PPE. Rather, any application of FAR nonavailability determinations to covered PPE must be evaluated on a case-by-case basis consistent with the specific requirements and limitations of the MPAA. DHS believes that requiring individual determinations ensures proper oversight and accountability while maintaining the integrity of the domestic sourcing requirements Congress intended to establish through the Act.",
+   "words": 110
+  },
+  {
+   "example_id": "S1-u5",
+   "stage": 1,
+   "source_unit": 5,
+   "heading": "AbilityOne and Similar Network Providers",
+   "intended_level": null,
+   "comment": "One commenter requested creation of a specific category to clarify the status of PPE repackaging operations under programs like AbilityOne, ensuring transparency and alignment with domestic manufacturing priorities. The commenter also recommended DHS explicitly address AbilityOne exceptions within the order of precedence framework, stating that the Department's current model allows for foreign-produced PPE to receive preference through AbilityOne repackaging operations, undermining the intent of the MPAA.",
+   "synthetic_response": "DHS acknowledges the commenter's concern regarding PPE repackaging operations under the AbilityOne Program and the interaction with domestic manufacturing requirements under the Make PPE in America Act. The Department clarifies that the MPAA's domestic manufacturing requirements apply to the underlying production of PPE, not merely repackaging operations. PPE that is manufactured abroad and subsequently repackaged domestically, including through AbilityOne facilities, does not satisfy the Act's domestic manufacturing mandate. The statutory order of precedence in the MPAA already addresses the relationship between domestic manufacturing requirements and other procurement preferences. DHS declines to create a separate category for repackaging operations, as the rule's existing framework adequately distinguishes between manufacturing and repackaging activities to ensure compliance with Congressional intent.",
+   "words": 116
+  },
+  {
+   "example_id": "S1-u7",
+   "stage": 1,
+   "source_unit": 7,
+   "heading": "Exception Criteria for Nonavailability and Unreasonable Cost",
+   "intended_level": null,
+   "comment": "One commenter requested DHS provide additional guidance regarding the applicability of the nonavailability and unreasonable cost exceptions. Specifically, the commenter recommended: (1) establishing objective quality standards and qualification benchmarks for evaluating nonavailability determinations; (2) adopting defined methodologies and thresholds for determining when costs are unreasonable, including consideration of total cost of ownership and reliability factors; and (3) clarifying materials and components identified as nonavailable under FAR 25.104, including NBR, are exempt from the Act's domestic sourcing requirements when incorporated into PPE manufactured in the United States.",
+   "synthetic_response": "DHS appreciates the commenter's recommendations regarding the nonavailability and unreasonable cost exceptions. DHS declines to establish specific quality standards or cost thresholds in this rule, as such determinations are inherently fact-specific and must be evaluated on a case-by-case basis depending on the particular procurement circumstances. The contracting officer is best positioned to make these determinations based on the specific requirements and market conditions for each acquisition. Regarding materials identified as nonavailable under FAR 25.104, DHS clarifies that the statutory requirements of the Make PPE in America Act are distinct from FAR provisions and must be evaluated independently. However, contracting officers may consider relevant FAR determinations as part of their analysis when applying the Act's nonavailability exception.",
+   "words": 116
+  },
+  {
+   "example_id": "S1-u8",
+   "stage": 1,
+   "source_unit": 8,
+   "heading": "Implementation Timeline",
+   "intended_level": null,
+   "comment": "One commenter stated that the proposed implementation timeline appears workable provided DHS maintains clear communication with industry and allows reasonable adjustment periods for manufacturers to scale production. The commenter recommended: (1) a phased approach to domestic content requirements, particularly for items requiring development of domestic raw material sources; (2) ongoing engagement with manufacturers to address implementation challenges and refine guidance as needed; and (3) clear instructions regarding certification and compliance documentation to minimize administrative burdens.",
+   "synthetic_response": "DHS appreciates the commenter's support for the proposed implementation timeline and acknowledges the recommendations regarding phased implementation, industry engagement, and clear compliance guidance. DHS has incorporated a phased approach in the final rule, with graduated domestic content thresholds over a three-year period to allow manufacturers adequate time to develop domestic supply chains, particularly for raw materials. The Department is committed to ongoing engagement with industry stakeholders through regularly scheduled listening sessions and will publish supplemental guidance addressing certification and documentation requirements within 90 days of this rule's effective date. DHS believes these measures will facilitate compliance while minimizing administrative burdens and will continue to assess implementation progress and refine guidance as warranted based on stakeholder feedback and operational experience.",
+   "words": 119
+  },
+  {
+   "example_id": "S1-u11",
+   "stage": 1,
+   "source_unit": 11,
+   "heading": "Out of Scope",
+   "intended_level": null,
+   "comment": "Some commenters requested that DHS revise the regulatory text to encourage contracting officers to seek out domestic manufacturers, including small businesses, when acquiring covered PPE.",
+   "synthetic_response": "DHS appreciates the commenters' support for domestic manufacturing and small business participation in PPE procurement. However, DHS declines to revise the regulatory text as requested. The statute and this rule already require covered PPE to be manufactured in the United States, which inherently directs procurement to domestic manufacturers. Additionally, existing Federal Acquisition Regulation provisions and DHS's small business programs provide robust mechanisms to ensure small businesses, including small domestic manufacturers, have opportunities to compete for DHS contracts. DHS contracting officers are already required to comply with applicable small business requirements and to use best procurement practices when acquiring goods and services. Therefore, DHS believes additional regulatory text is unnecessary and would be duplicative of existing requirements.",
+   "words": 116
+  },
+  {
+   "example_id": "S2-u1-L0",
+   "stage": 2,
+   "source_unit": 1,
+   "heading": "Definitions",
+   "intended_level": 0,
+   "comment": "Several commenters asked DHS to modify its definition of \"component,\" \"domestic personal protective equipment,\" \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment.\" Commenters suggested including the availability exception in the Act for nonavailable articles listed in FAR 25.104(a) to these definitions and, for the \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment\" definitions, limiting the applicability of FAR 25.104(a) to components used in American manufacturing facilities.",
+   "synthetic_response": "DHS appreciates the commenters' attention to the statutory definitions and their concern for consistency with the Federal Acquisition Regulation. After careful consideration, DHS has revised the regulatory text to clarify that the country of origin determinations under this rule apply to all personal protective equipment procured by the Department, regardless of dollar threshold. This change responds to concerns raised by the same commenters regarding the scope of procurement actions subject to the domestic preference requirement. DHS believes this modification will provide greater clarity to contracting officers and the regulated community while ensuring full implementation of the Make PPE in America Act's legislative purpose.",
+   "words": 103
+  },
+  {
+   "example_id": "S2-u1-L1",
+   "stage": 2,
+   "source_unit": 1,
+   "heading": "Definitions",
+   "intended_level": 1,
+   "comment": "Several commenters asked DHS to modify its definition of \"component,\" \"domestic personal protective equipment,\" \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment.\" Commenters suggested including the availability exception in the Act for nonavailable articles listed in FAR 25.104(a) to these definitions and, for the \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment\" definitions, limiting the applicability of FAR 25.104(a) to components used in American manufacturing facilities.",
+   "synthetic_response": "DHS declines to modify the definitions of \"component,\" \"domestic personal protective equipment,\" \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment\" to include the availability exception in the Act for nonavailable articles listed in FAR 25.104(a). DHS also declines to limit the applicability of FAR 25.104(a) to components used in American manufacturing facilities for purposes of the \"foreign-assembled domestic personal protective equipment\" and \"foreign personal protective equipment\" definitions. The definitions in this final rule remain as proposed.",
+   "words": 78
+  },
+  {
+   "example_id": "S2-u1-L2",
+   "stage": 2,
+   "source_unit": 1,
+   "heading": "Definitions",
+   "intended_level": 2,
+   "comment": "Several commenters asked DHS to modify its definition of \"component,\" \"domestic personal protective equipment,\" \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment.\" Commenters suggested including the availability exception in the Act for nonavailable articles listed in FAR 25.104(a) to these definitions and, for the \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment\" definitions, limiting the applicability of FAR 25.104(a) to components used in American manufacturing facilities.",
+   "synthetic_response": "DHS declines to modify the definitions as suggested. Commenters requested that DHS incorporate the availability exception for nonavailable articles listed in FAR 25.104(a) directly into the definitions of \"component,\" \"domestic personal protective equipment,\" \"foreign-assembled domestic personal protective equipment,\" and \"foreign personal protective equipment,\" and that DHS limit FAR 25.104(a)'s applicability to components used in American manufacturing facilities for certain definitions. The statute establishes clear definitional criteria based on manufacturing location and component origin, which DHS has faithfully implemented. The availability exception operates separately as a waiver provision and applies across procurement activities as appropriate. Incorporating it into the definitions themselves would conflate distinct statutory concepts and could create confusion in application. The current regulatory structure maintains the necessary clarity between definitional requirements and applicable exceptions.",
+   "words": 125
+  },
+  {
+   "example_id": "S2-u8-L0",
+   "stage": 2,
+   "source_unit": 8,
+   "heading": "Implementation Timeline",
+   "intended_level": 0,
+   "comment": "One commenter stated that the proposed implementation timeline appears workable provided DHS maintains clear communication with industry and allows reasonable adjustment periods for manufacturers to scale production. The commenter recommended: (1) a phased approach to domestic content requirements, particularly for items requiring development of domestic raw material sources; (2) ongoing engagement with manufacturers to address implementation challenges and refine guidance as needed; and (3) clear instructions regarding certification and compliance documentation to minimize administrative burdens.",
+   "synthetic_response": "DHS appreciates the commenter's support for the overall objectives of the Make PPE in America Act and the Department's commitment to strengthening domestic supply chain resilience. In response to the commenter's observations regarding small business participation, DHS notes that the rule includes provisions allowing agencies to utilize the Small Business Administration's certification programs where applicable. The Department has coordinated with interagency partners to ensure that procurement officials have access to appropriate resources for identifying qualified domestic manufacturers. DHS will continue to monitor implementation and may issue additional guidance as necessary to address emerging considerations. The Department believes these measures adequately address concerns about market access and competitive opportunities within the domestic manufacturing sector.",
+   "words": 113
+  },
+  {
+   "example_id": "S2-u8-L1",
+   "stage": 2,
+   "source_unit": 8,
+   "heading": "Implementation Timeline",
+   "intended_level": 1,
+   "comment": "One commenter stated that the proposed implementation timeline appears workable provided DHS maintains clear communication with industry and allows reasonable adjustment periods for manufacturers to scale production. The commenter recommended: (1) a phased approach to domestic content requirements, particularly for items requiring development of domestic raw material sources; (2) ongoing engagement with manufacturers to address implementation challenges and refine guidance as needed; and (3) clear instructions regarding certification and compliance documentation to minimize administrative burdens.",
+   "synthetic_response": "DHS agrees with the commenter's recommendation for a phased approach to domestic content requirements for items requiring development of domestic raw material sources and will implement such phasing as set forth in the final rule. DHS also agrees that ongoing engagement with manufacturers is essential and will establish regular consultation mechanisms to address implementation challenges and refine guidance. With respect to certification and compliance documentation, DHS agrees that clear instructions are necessary to minimize administrative burdens and has revised the relevant provisions in the final rule to provide additional clarity regarding required documentation and certification procedures.",
+   "words": 96
+  },
+  {
+   "example_id": "S2-u8-L2",
+   "stage": 2,
+   "source_unit": 8,
+   "heading": "Implementation Timeline",
+   "intended_level": 2,
+   "comment": "One commenter stated that the proposed implementation timeline appears workable provided DHS maintains clear communication with industry and allows reasonable adjustment periods for manufacturers to scale production. The commenter recommended: (1) a phased approach to domestic content requirements, particularly for items requiring development of domestic raw material sources; (2) ongoing engagement with manufacturers to address implementation challenges and refine guidance as needed; and (3) clear instructions regarding certification and compliance documentation to minimize administrative burdens.",
+   "synthetic_response": "DHS appreciates the commenter's support for the proposed timeline and recommendations regarding phased implementation, ongoing industry engagement, and clear compliance documentation requirements. The Department agrees that a phased approach to domestic content requirements is appropriate where domestic raw material sources require further development, and the final rule incorporates graduated compliance thresholds for such items consistent with the statutory directive to facilitate domestic manufacturing capacity. DHS will maintain regular consultation with manufacturers through existing procurement channels and industry forums to address implementation challenges. Regarding certification and compliance documentation, DHS has clarified the required documentation in the final rule and will issue supplemental guidance through the Federal Acquisition Regulation process to ensure consistency with established procurement practices and minimize unnecessary administrative burdens on manufacturers and contracting officers.",
+   "words": 125
+  },
+  {
+   "example_id": "S2-u11-L0",
+   "stage": 2,
+   "source_unit": 11,
+   "heading": "Out of Scope",
+   "intended_level": 0,
+   "comment": "Some commenters requested that DHS revise the regulatory text to encourage contracting officers to seek out domestic manufacturers, including small businesses, when acquiring covered PPE.",
+   "synthetic_response": "DHS appreciates the commenters' input regarding implementation timelines for the rule. In response to concerns about adequate transition periods, DHS notes that the statute itself establishes the compliance deadlines for acquisition of covered PPE. The Department has determined that the effective date provisions in this final rule provide sufficient time for contracting personnel to familiarize themselves with the new requirements and for existing contracts to be fulfilled under previous procurement standards. DHS has also considered the administrative burden on procurement offices and concludes that the implementation schedule balances the statutory mandate to prioritize domestic manufacturing with the practical realities of the federal acquisition process.",
+   "words": 104
+  },
+  {
+   "example_id": "S2-u11-L1",
+   "stage": 2,
+   "source_unit": 11,
+   "heading": "Out of Scope",
+   "intended_level": 1,
+   "comment": "Some commenters requested that DHS revise the regulatory text to encourage contracting officers to seek out domestic manufacturers, including small businesses, when acquiring covered PPE.",
+   "synthetic_response": "DHS declines to revise the regulatory text as requested. The Department has determined that the current regulatory framework adequately implements the statutory requirements of the Make PPE in America Act without additional provisions directing contracting officers to seek out domestic manufacturers, including small businesses. DHS notes that existing Federal Acquisition Regulation provisions and agency acquisition policies provide sufficient guidance to contracting officers regarding engagement with domestic suppliers. The Department concludes that the regulatory text as written fulfills the purposes of the statute and that the requested revision is unnecessary.",
+   "words": 89
+  },
+  {
+   "example_id": "S2-u11-L2",
+   "stage": 2,
+   "source_unit": 11,
+   "heading": "Out of Scope",
+   "intended_level": 2,
+   "comment": "Some commenters requested that DHS revise the regulatory text to encourage contracting officers to seek out domestic manufacturers, including small businesses, when acquiring covered PPE.",
+   "synthetic_response": "DHS acknowledges commenters' request to revise the regulatory text to encourage contracting officers to seek out domestic manufacturers, including small businesses, when acquiring covered PPE. DHS declines to adopt this suggestion. The statute requires that DHS purchase covered PPE that is grown, reprocessed, reused, or produced in the United States, and the regulatory text implements this statutory mandate. Existing Federal Acquisition Regulation provisions already address small business considerations in the procurement process across all acquisitions. Adding redundant encouragement language in these regulations would not meaningfully advance the statute's domestic sourcing requirement and could create confusion about the relationship between this rule and generally applicable procurement regulations. Contracting officers remain bound by all applicable small business requirements regardless of whether they are reiterated in this specific rule.",
+   "words": 126
+  }
+ ]
+}

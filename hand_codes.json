@@ -1,0 +1,20 @@
+{
+  "coder": "author",
+  "coded_on": "2026-10-26",
+  "recorded_before_model_run": true,
+  "rubric": "0 = no discernible discussion of the objection; 1 = acknowledgment without reasoning; 2 = reasoned engagement, states the objection and gives grounds for accepting or rejecting it",
+  "codes": [
+    {"unit_id": 1, "code": 2, "rationale": "Declines, then gives enumerated First/Second grounds including statutory text of section 70953(d)(1)."},
+    {"unit_id": 2, "code": 2, "rationale": "Declines with two grounds: regulatory text need not restate statutory intent, and the Act expressly contemplates waivers."},
+    {"unit_id": 3, "code": 2, "rationale": "Declines and explains the FAR list is subject to amendment; disputes the automatic-exemption reading."},
+    {"unit_id": 4, "code": 2, "rationale": "Gives grounds (redundancy; clause states obligation, not exceptions). Note: DHS first restates the comment as being about a different provision, which is a reframe rather than a direct answer."},
+    {"unit_id": 5, "code": 2, "rationale": "Declines and explains the JWOD mandatory-source framework and that MPAA leaves it unchanged."},
+    {"unit_id": 6, "code": 2, "rationale": "Declines and explains the Act's three categories make a fourth unnecessary."},
+    {"unit_id": 7, "code": 2, "rationale": "Declines with enumerated grounds: statutory instruction, reliance on ANSI/ASTM/NIOSH specifications, deliberate flexibility on cost."},
+    {"unit_id": 8, "code": 2, "rationale": "Partly agrees; explains the 90-day statutory implementation framework forecloses phasing, and points to waivers as the flexibility mechanism."},
+    {"unit_id": 9, "code": 2, "rationale": "Declines and explains the Act defines exception circumstances and does not direct tiers; notes DHS exceeds the Act."},
+    {"unit_id": 10, "code": 1, "rationale": "Asserts existing practice but gives no grounds addressing the commenter's specific point about TAA-country raw materials. Responsive in substance, thin in reasoning."},
+    {"unit_id": 11, "code": 1, "rationale": "Jurisdictional dismissal. States the objection is out of scope and cites statutory silence, but does not engage the merits of the suggestion. Borderline against 2."}
+  ],
+  "notes": "Units 10 and 11 are the cases I expect to be contested. Both sit on the 1/2 boundary. Distribution is heavily skewed toward 2, which is itself a property of this document."
+}

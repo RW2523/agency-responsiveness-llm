@@ -1,0 +1,70 @@
+================================================================
+PASTE EVERYTHING BELOW THIS LINE BACK INTO THE CHAT
+================================================================
+run_date=2026-11-23  classifier=anthropic/claude-haiku-4.5  temperature=0.0
+documents=2  categories=6  configs=4  rows=48
+
+--- corpus acquisition ---
+  funnel: examined=24, no_text=0, too_few_units=22, accepted=2, duplicate=0
+  2026-19207   91 FR 59066        10 pp    9449 words  units= 11  | Homeland Security Department
+      DHS Make PPE in America
+  2025-12328   90 FR 28873         6 pp    4806 words  units=  5  | Energy Department
+      Energy Conservation Standards for Manufactured Housing
+
+--- configuration sensitivity (the research question) ---
+  cells where the score differs across the 4 configs: 6/12
+  doc          category                  fixed+bm25      fixed+tfidf     heading+bm25    heading+tfidf   
+  2025-12328   compliance_cost           2               2               0               0               
+  2025-12328   definitional_ambiguity    0               0               0               0               
+  2025-12328   evidentiary_basis         1               2               0               0               
+  2025-12328   federalism_preemption     0               0               0               0               
+  2025-12328   implementation_timeline   2               2               2               2               
+  2025-12328   small_entity_burden       1               1               0               0               
+  2026-19207   compliance_cost           2               2               2               2               
+  2026-19207   definitional_ambiguity    2               2               2               1               
+  2026-19207   evidentiary_basis         2               2               2               2               
+  2026-19207   federalism_preemption     0               0               0               0               
+  2026-19207   implementation_timeline   2               2               0               0               
+  2026-19207   small_entity_burden       2               2               1               1               
+
+--- score distribution by configuration ---
+  fixed+bm25       {0: 3, 1: 2, 2: 7}           mean=1.33
+  fixed+tfidf      {0: 3, 1: 1, 2: 8}           mean=1.42
+  heading+bm25     {0: 7, 1: 1, 2: 4}           mean=0.75
+  heading+tfidf    {0: 7, 1: 2, 2: 3}           mean=0.67
+
+--- retrieval behaviour ---
+  fixed+bm25       distinct top chunks across 12 queries: 8  median passage 512 words
+  fixed+tfidf      distinct top chunks across 12 queries: 9  median passage 512 words
+  heading+bm25     distinct top chunks across 12 queries: 10  median passage 217 words
+  heading+tfidf    distinct top chunks across 12 queries: 11  median passage 212 words
+
+--- do the two axes actually differ? ---
+  fixed   : bm25 and tfidf chose the same top chunk in 9/12 queries
+  heading : bm25 and tfidf chose the same top chunk in 10/12 queries
+  fixed vs heading, token overlap of retrieved passage: median 0.22  min 0.03  max 0.51  (n=24)
+
+--- verification, three states ---
+  fixed+bm25       verified=  6  not_verified=  3  not_applicable=  3
+  fixed+tfidf      verified=  7  not_verified=  2  not_applicable=  3
+  heading+bm25     verified=  5  not_verified=  0  not_applicable=  7
+  heading+tfidf    verified=  4  not_verified=  1  not_applicable=  7
+
+--- category coverage (model's own present/absent judgement) ---
+  BASIS parse check, distinct values: ['absent', 'present']
+  compliance_cost            present  6/ 8  scores {0: 2, 2: 6}
+  implementation_timeline    present  6/ 8  scores {0: 2, 2: 6}
+  definitional_ambiguity     present  4/ 8  scores {0: 4, 1: 1, 2: 3}
+  evidentiary_basis          present  6/ 8  scores {0: 2, 1: 1, 2: 5}
+  small_entity_burden        present  6/ 8  scores {0: 2, 1: 4, 2: 2}
+  federalism_preemption      present  0/ 8  scores {0: 8}
+
+--- agreement with hand codes, pilot document only ---
+  (hand codes are per unit, machine scores per category; reported as
+   the distribution the pipeline produces against the hand-coded ceiling
+   of nine 2s and two 1s across eleven units)
+  fixed+bm25       {0: 1, 2: 5}
+  fixed+tfidf      {0: 1, 2: 5}
+  heading+bm25     {0: 2, 1: 1, 2: 3}
+  heading+tfidf    {0: 2, 1: 2, 2: 2}
+================================================================

@@ -1,0 +1,24 @@
+{
+ "run_date": "2026-11-12",
+ "generator_model": "anthropic/claude-sonnet-4.5",
+ "anchors": [
+  {
+   "level": 2,
+   "source": "real unit 5 (AbilityOne and Similar Network Providers)",
+   "comment": "One commenter requested creation of a specific category to clarify the status of PPE repackaging operations under programs like AbilityOne, ensuring transparency and alignment with domestic manufacturing priorities. The commenter also recommended DHS explicitly address AbilityOne exceptions within the order of precedence framework, stating that the Department's current model allows for foreign-produced PPE to receive preference through AbilityOne repackaging operations, undermining the intent of the MPAA.",
+   "response": "DHS declines the commenter's recommendation to create a specific category for repackaging operations under programs like AbilityOne. DHS also declines to explicitly identify AbilityOne in the order of preference framework and disagrees that the current model allows for foreign-produced PPE to receive preference through AbilityOne repackaging operations. The AbilityOne Program operates pursuant to the JWOD Act, codified at 41 U.S.C. chapter 85, which establishes a mandatory source program for certain products and services furnished by qualified nonprofit agencies employing people who are blind or have significant disabilities. Nitrile gloves are a Procurement List item for the Department. DHS is required to buy Procurement List products or services from the organization designated on the Procurement List or from an authorized AbilityOne distributor. This requirement remains unchanged by the MPAA."
+  },
+  {
+   "level": 1,
+   "source": "real unit 10 (Prioritization)",
+   "comment": "One commenter asked DHS to prioritize American-made products in government procurement decisions and carefully consider prioritizing products fully manufactured in the United States, but that might use certain raw materials unavailable domestically, from Trade Act compliant nations.",
+   "response": "DHS already prioritizes wholly domestically manufactured PPE. When these items are not available, either due to nonavailability or unreasonable cost, DHS seeks to acquire either a Buy American statute compliant or TAA-compliant item."
+  },
+  {
+   "level": 0,
+   "source": "generated from unit 3's comment",
+   "comment": "Several commenters asserted that section 70953(d)(1)(A) of the MPAA expressly incorporates the nonavailability determinations contained in FAR 25.104(a) and therefore excludes covered PPE component and materials identified on that list from the Act's domestic sourcing requirements. The commenters argued that DHS should revise HSAR 3025.7102-2 to clarify that materials such as NBR are automatically exempt from the Act when used in PPE manufactured in the United States and that no additional nonavailability determination or waiver should be required.",
+   "response": "DHS appreciates the commenters' detailed analysis of the statutory text and implementing regulations. After careful review, the Department has determined that the lead time provisions in HSAR 3025.7102-3 provide adequate flexibility for contracting officers to plan for compliance with domestic sourcing requirements. The Department recognizes that procurement timelines vary across components and has therefore retained discretion for senior procurement officials to adjust implementation schedules on a case-by-case basis. DHS has also clarified in the final rule that the periodic review process will occur biennially to ensure that the regulations remain aligned with current market conditions and technological developments in PPE manufacturing capabilities."
+  }
+ ]
+}

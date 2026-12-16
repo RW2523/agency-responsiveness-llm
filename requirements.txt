@@ -1,0 +1,1 @@
+matplotlib>=3.7  # figures in analyze_results.py only; everything else uses the standard library

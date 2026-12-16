@@ -1,0 +1,399 @@
+{
+ "coder": "RWSA",
+ "coded_on": "2026-12-07",
+ "rule": "cell code = highest code among comments raising the category (code_min also kept); not raised = no objection of that type by any commenter",
+ "cells": [
+  {
+   "doc": "2026-19207",
+   "rule": "DHS",
+   "category": "compliance_cost",
+   "raised": false,
+   "code_max": null,
+   "code_min": null,
+   "units": [],
+   "comment_paras": []
+  },
+  {
+   "doc": "2026-19207",
+   "rule": "DHS",
+   "category": "implementation_timeline",
+   "raised": true,
+   "code_max": 2,
+   "code_min": 2,
+   "units": [
+    8
+   ],
+   "comment_paras": [
+    61
+   ]
+  },
+  {
+   "doc": "2026-19207",
+   "rule": "DHS",
+   "category": "definitional_ambiguity",
+   "raised": true,
+   "code_max": 2,
+   "code_min": 2,
+   "units": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "comment_paras": [
+    19,
+    20,
+    21,
+    38,
+    41,
+    45,
+    46,
+    52,
+    56,
+    61
+   ]
+  },
+  {
+   "doc": "2026-19207",
+   "rule": "DHS",
+   "category": "evidentiary_basis",
+   "raised": false,
+   "code_max": null,
+   "code_min": null,
+   "units": [],
+   "comment_paras": []
+  },
+  {
+   "doc": "2026-19207",
+   "rule": "DHS",
+   "category": "small_entity_burden",
+   "raised": false,
+   "code_max": null,
+   "code_min": null,
+   "units": [],
+   "comment_paras": []
+  },
+  {
+   "doc": "2026-19207",
+   "rule": "DHS",
+   "category": "federalism_preemption",
+   "raised": false,
+   "code_max": null,
+   "code_min": null,
+   "units": [],
+   "comment_paras": []
+  },
+  {
+   "doc": "2025-12328",
+   "rule": "DOE",
+   "category": "compliance_cost",
+   "raised": true,
+   "code_max": 2,
+   "code_min": 1,
+   "units": [
+    2,
+    3,
+    5
+   ],
+   "comment_paras": [
+    34,
+    35,
+    37,
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "doc": "2025-12328",
+   "rule": "DOE",
+   "category": "implementation_timeline",
+   "raised": true,
+   "code_max": 2,
+   "code_min": 1,
+   "units": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "comment_paras": [
+    32,
+    34,
+    35,
+    37,
+    39,
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "doc": "2025-12328",
+   "rule": "DOE",
+   "category": "definitional_ambiguity",
+   "raised": true,
+   "code_max": 1,
+   "code_min": 1,
+   "units": [
+    2
+   ],
+   "comment_paras": [
+    34,
+    35
+   ]
+  },
+  {
+   "doc": "2025-12328",
+   "rule": "DOE",
+   "category": "evidentiary_basis",
+   "raised": true,
+   "code_max": 2,
+   "code_min": 1,
+   "units": [
+    3,
+    5
+   ],
+   "comment_paras": [
+    37,
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "doc": "2025-12328",
+   "rule": "DOE",
+   "category": "small_entity_burden",
+   "raised": false,
+   "code_max": null,
+   "code_min": null,
+   "units": [],
+   "comment_paras": []
+  },
+  {
+   "doc": "2025-12328",
+   "rule": "DOE",
+   "category": "federalism_preemption",
+   "raised": false,
+   "code_max": null,
+   "code_min": null,
+   "units": [],
+   "comment_paras": []
+  }
+ ],
+ "unit_tags": [
+  {
+   "rule": "DHS",
+   "unit": 1,
+   "comment_paras": [
+    19,
+    20,
+    21
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 3,
+   "comment_paras": [
+    38
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 4,
+   "comment_paras": [
+    41
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 5,
+   "comment_paras": [
+    45,
+    46
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 6,
+   "comment_paras": [
+    52
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 7,
+   "comment_paras": [
+    56
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 8,
+   "comment_paras": [
+    61
+   ],
+   "category": "implementation_timeline",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DHS",
+   "unit": 8,
+   "comment_paras": [
+    61
+   ],
+   "category": "definitional_ambiguity",
+   "code": 2,
+   "code_source": "pilot hand code for this unit (Assignment Seven)"
+  },
+  {
+   "rule": "DOE",
+   "unit": 1,
+   "comment_paras": [
+    32
+   ],
+   "category": "implementation_timeline",
+   "code": 2,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 2,
+   "comment_paras": [
+    34,
+    35
+   ],
+   "category": "compliance_cost",
+   "code": 1,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 2,
+   "comment_paras": [
+    34,
+    35
+   ],
+   "category": "implementation_timeline",
+   "code": 2,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 2,
+   "comment_paras": [
+    34,
+    35
+   ],
+   "category": "definitional_ambiguity",
+   "code": 1,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 3,
+   "comment_paras": [
+    37
+   ],
+   "category": "compliance_cost",
+   "code": 2,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 3,
+   "comment_paras": [
+    37
+   ],
+   "category": "implementation_timeline",
+   "code": 2,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 3,
+   "comment_paras": [
+    37
+   ],
+   "category": "evidentiary_basis",
+   "code": 2,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 4,
+   "comment_paras": [
+    39
+   ],
+   "category": "implementation_timeline",
+   "code": 1,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 5,
+   "comment_paras": [
+    41,
+    42,
+    43,
+    44
+   ],
+   "category": "compliance_cost",
+   "code": 1,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 5,
+   "comment_paras": [
+    41,
+    42,
+    43,
+    44
+   ],
+   "category": "implementation_timeline",
+   "code": 2,
+   "code_source": "coded 2026-12-07"
+  },
+  {
+   "rule": "DOE",
+   "unit": 5,
+   "comment_paras": [
+    41,
+    42,
+    43,
+    44
+   ],
+   "category": "evidentiary_basis",
+   "code": 1,
+   "code_source": "coded 2026-12-07"
+  }
+ ]
+}

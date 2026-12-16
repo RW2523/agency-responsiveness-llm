@@ -1,0 +1,21 @@
+model,setup,exact,false_credit,missed,wrong_level,unreadable
+Haiku 4.5,whole_doc,7,3,2,0,0
+Haiku 4.5,fixed+bm25,6,4,1,1,0
+Haiku 4.5,fixed+tfidf,7,4,1,0,0
+Haiku 4.5,heading+bm25,5,3,4,0,0
+Haiku 4.5,heading+tfidf,4,3,4,1,0
+GPT-4o,whole_doc,8,3,1,0,0
+GPT-4o,fixed+bm25,8,2,1,1,0
+GPT-4o,fixed+tfidf,9,2,0,1,0
+GPT-4o,heading+bm25,6,2,4,0,0
+GPT-4o,heading+tfidf,5,2,5,0,0
+Gemini Flash,whole_doc,10,0,2,0,0
+Gemini Flash,fixed+bm25,8,0,4,0,0
+Gemini Flash,fixed+tfidf,8,0,4,0,0
+Gemini Flash,heading+bm25,7,0,5,0,0
+Gemini Flash,heading+tfidf,7,0,5,0,0
+Qwen (open),whole_doc,8,3,1,0,0
+Qwen (open),fixed+bm25,7,3,2,0,0
+Qwen (open),fixed+tfidf,7,3,2,0,0
+Qwen (open),heading+bm25,4,3,5,0,0
+Qwen (open),heading+tfidf,4,3,5,0,0

@@ -1,0 +1,364 @@
+{
+ "codes": [
+  {
+   "unit_id": "V01",
+   "doc": "2026-19694",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V02",
+   "doc": "2024-03456",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V03",
+   "doc": "2024-08913",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V04",
+   "doc": "2025-18827",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V05",
+   "doc": "2024-08913",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V06",
+   "doc": "2024-02023",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V07",
+   "doc": "2022-18060",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V08",
+   "doc": "2023-27178",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V09",
+   "doc": "2023-03952",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V10",
+   "doc": "2023-22466",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V11",
+   "doc": "2023-16278",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V12",
+   "doc": "2026-11531",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V13",
+   "doc": "2022-12296",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V14",
+   "doc": "2025-18827",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V15",
+   "doc": "2026-03995",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V16",
+   "doc": "2025-19689",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V17",
+   "doc": "2022-24111",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V18",
+   "doc": "2026-19694",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V19",
+   "doc": "2023-03952",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V20",
+   "doc": "2024-03456",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V21",
+   "doc": "2022-05940",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V22",
+   "doc": "2022-18060",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V23",
+   "doc": "2023-22466",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V24",
+   "doc": "2024-03456",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V25",
+   "doc": "2025-00324",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V26",
+   "doc": "2023-16278",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V27",
+   "doc": "2024-08913",
+   "code": 1,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V28",
+   "doc": "2026-04135",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V29",
+   "doc": "2022-24111",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "V30",
+   "doc": "2023-27640",
+   "code": 2,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "real pair"
+  },
+  {
+   "unit_id": "Z01",
+   "doc": "2023-22466",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z02",
+   "doc": "2023-22466",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z03",
+   "doc": "2024-08913",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z04",
+   "doc": "2024-08913",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z05",
+   "doc": "2022-12296",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z06",
+   "doc": "2022-05940",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z07",
+   "doc": "2023-16278",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z08",
+   "doc": "2025-00324",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z09",
+   "doc": "2023-27178",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  },
+  {
+   "unit_id": "Z10",
+   "doc": "2023-27640",
+   "code": 0,
+   "coder": "RWSA",
+   "coded_on": "2026-12-07",
+   "method": "blind, in-chat one pair at a time",
+   "item_type": "constructed (reply from a different comment, same rule)"
+  }
+ ]
+}
